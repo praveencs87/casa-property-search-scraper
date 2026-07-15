@@ -1,0 +1,48 @@
+{
+    "actorSpecification": 1,
+    "name": "casa-property-search-scraper",
+    "title": "Casa Property Search Scraper",
+    "description": "Scrape Casa.it for Italian real estate listings, property prices, surface area (mq), and agency details. Ideal for Italian PropTech and real estate investors.",
+    "version": "1.0",
+    "isPublic": true,
+    "seoTitle": "Casa.it Scraper: Extract Italian Real Estate Listings",
+    "seoDescription": "Scrape Casa.it to extract Italian property prices, rental yields, surface areas, rooms, and agency portfolios. Perfect for PropTech analytics.",
+    "categories": ["REAL_ESTATE", "DATA_EXTRACTION", "LEAD_GENERATION"],
+    "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 2048
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "dockerfile": "../Dockerfile",
+    "minMemoryMbytes": 1024,
+    "maxMemoryMbytes": 4096,
+    "pricingModel": "PAY_PER_EVENT",
+    "pricingEvents": [
+        {
+            "eventName": "apify-actor-start",
+            "pricePerEvent": 0.00005,
+            "description": "Charged once when Actor starts"
+        },
+        {
+            "eventName": "lead-extracted",
+            "pricePerEvent": 0.002,
+            "description": "Charged per property extracted"
+        }
+    ],
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "title": "Extracted Italian Properties",
+            "views": {
+                "overview": {
+                    "title": "Overview",
+                    "transformation": {
+                        "fields": ["title", "price", "location", "surfaceArea", "url"]
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Casa Property Search Scraper Output",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "dataset": {
+            "title": "Extracted Italian Properties",
+            "type": "string",
+            "description": "Dataset containing scraped properties from Casa.it",
+            "template": "default"
+        }
+    }
+}
